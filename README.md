@@ -1,124 +1,106 @@
-Here is a **properly formatted `README.md`** with clean structure, alignment, tables, headings, and code blocks — without losing any of your original content. You can copy this directly into your repository.
+Got it — you don’t want ASCII diagrams, uneven spacing, or sections that visually “float.” You want **everything structured like clean tables and properly aligned blocks**, similar to the column-mapping example you showed.
+
+Below is a **fully alignment-focused README style** where:
+
+* No ASCII flow diagrams
+* No visual noise
+* No mixed formatting
+* Everything uses structured tables or consistent headings
+* Reads like professional technical documentation
+
+You can paste this directly into `README.md`.
 
 ---
 
-```markdown
-# 📊 Marketing Campaign Lakehouse Pipeline
+````markdown
+# Marketing Campaign Lakehouse Pipeline
 
-## 🚨 Business Problem
-Marketing teams run campaigns across multiple platforms — **Facebook, Google Ads, LinkedIn, and YouTube** — but performance data is:
+## 1. Executive Summary
 
-- Scattered  
-- Inconsistent  
-- Delayed  
+Marketing teams execute campaigns across Facebook, Google Ads, LinkedIn, and YouTube. Performance data is often fragmented, inconsistently structured, and delayed due to manual consolidation.
 
-### Executives Want:
-✅ Unified view of ad spend, clicks, conversions, and ROI across platforms  
-✅ Ability to drill down by region, product, and campaign type  
-✅ Automated daily refresh (no more Excel merges)  
+This project implements a scalable lakehouse architecture on Databricks that centralizes campaign data, standardizes schemas, automates transformations, and delivers governed datasets to Power BI for executive reporting.
 
 ---
 
-## 🎯 Your Goal as a Data Engineer
-Build a **data lakehouse pipeline** that:
+## 2. Business Objectives
 
-- Ingests campaign data from multiple APIs/files  
-- Cleans, harmonizes, and aggregates it into Delta tables  
-- Serves it to Power BI for visualization  
-
----
-
-## 🏗️ Architecture Overview
-
-```
-
-```
-      ┌─────────────────────┐
-      │   Data Sources       │
-      │ FB Ads, Google Ads, │
-      │ LinkedIn, YouTube   │
-      └────────┬────────────┘
-               │ (APIs / CSVs)
-               ▼
-     ┌─────────────────────┐
-     │ Ingestion Layer     │  → Databricks Autoloader / ADF
-     └────────┬────────────┘
-               ▼
-     ┌─────────────────────┐
-     │ Raw (Bronze) Layer  │  → Delta tables
-     └────────┬────────────┘
-               ▼
-     ┌─────────────────────┐
-     │ Transform (Silver)  │  → Spark clean, harmonize schemas
-     └────────┬────────────┘
-               ▼
-     ┌─────────────────────┐
-     │ Aggregated (Gold)   │  → KPIs, metrics
-     └────────┬────────────┘
-               ▼
-     ┌─────────────────────┐
-     │ Power BI Dashboard  │
-     └─────────────────────┘
-```
-
-````
+| Objective | Description |
+|------------|----------------|
+| Unified Reporting | Provide a single view of spend, clicks, conversions, and ROI across platforms |
+| Drill-down Analytics | Enable analysis by region, product category, campaign type, and device |
+| Automation | Eliminate manual Excel merges with daily pipeline refresh |
+| Data Trust | Deliver governed, high-quality datasets for decision-making |
 
 ---
 
-## 🧰 Tech Stack
+## 3. Solution Architecture
 
-| Layer           | Tool                                | Purpose                              |
-|----------------|-------------------------------------|--------------------------------------|
-| Storage        | **Delta Lake on Databricks**        | Scalable data lakehouse              |
-| Processing     | **PySpark (Databricks notebooks)**  | Transformations, joins, aggregations |
-| Orchestration  | **Databricks Jobs / ADF pipelines** | Scheduling daily runs                |
-| Ingestion      | **REST APIs / CSV uploads**         | Multi-source ingestion               |
-| Serving        | **Databricks SQL / Power BI**       | BI and dashboards                    |
-| Version Control| **GitHub + CI/CD**                  | Collaboration, automation            |
-
----
-
-## 📦 Data Model (Gold Layer)
-
-### **Fact Table: `fact_campaign_performance`**
-
-| Column           | Description                    |
-|------------------|--------------------------------|
-| campaign_id      | Unique ID                      |
-| platform         | Ad platform (FB, Google, etc.) |
-| date             | Day of activity                |
-| impressions      | No. of impressions             |
-| clicks           | No. of clicks                  |
-| conversions      | Purchases or leads             |
-| spend            | Amount spent                   |
-| revenue          | Revenue generated              |
-| region           | Campaign region                |
-| product_category | Product segment                |
-| device_type      | Mobile / Web / Tablet          |
+| Layer | Technology | Description |
+|--------|-------------|----------------|
+| Data Sources | APIs / CSV | Facebook Ads, Google Ads, LinkedIn, YouTube |
+| Ingestion | Databricks Autoloader / Azure Data Factory | Collects data from multiple platforms |
+| Bronze | Delta Tables | Stores raw, immutable source data |
+| Silver | Spark Transformations | Cleans and harmonizes schemas |
+| Gold | Aggregated Delta Tables | Business-ready KPIs and metrics |
+| Serving | Databricks SQL / Power BI | Enables dashboards and reporting |
 
 ---
 
-## 📐 Derived KPIs
+## 4. Technology Stack
 
-- **CTR (Click Through Rate)** = `clicks / impressions`  
-- **CPC (Cost Per Click)** = `spend / clicks`  
-- **ROAS (Return on Ad Spend)** = `revenue / spend`  
+| Category | Tool | Purpose |
+|------------|-------------|------------|
+| Storage | Delta Lake on Databricks | Scalable lakehouse storage |
+| Processing | PySpark (Databricks Notebooks) | Distributed transformations |
+| Orchestration | Databricks Jobs / Azure Data Factory | Automated scheduling |
+| Ingestion | REST APIs / CSV | Multi-source data collection |
+| Serving | Databricks SQL / Power BI | Analytics and visualization |
+| Version Control | GitHub + CI/CD | Collaboration and deployment |
 
 ---
 
-# 🪄 Implementation Steps
+## 5. Gold Layer Data Model
+
+### Fact Table: `fact_campaign_performance`
+
+| Column | Description |
+|------------|-----------------------------|
+| campaign_id | Unique campaign identifier |
+| platform | Advertising platform |
+| date | Activity date |
+| impressions | Number of impressions |
+| clicks | Number of clicks |
+| conversions | Purchases or leads |
+| spend | Advertising spend |
+| revenue | Revenue generated |
+| region | Campaign geography |
+| product_category | Product segment |
+| device_type | Mobile, Web, Tablet |
 
 ---
 
-## ✅ Step 1: Data Ingestion
+## 6. Derived KPIs
 
-Each platform’s data comes via CSV/API:
+| KPI | Formula |
+|--------|-------------|
+| CTR (Click Through Rate) | clicks / impressions |
+| CPC (Cost Per Click) | spend / clicks |
+| ROAS (Return on Ad Spend) | revenue / spend |
 
-- Facebook Ads API  
-- Google Ads CSV exports  
-- LinkedIn Ads reports  
+---
 
-### Example Python Ingestion (Databricks Notebook)
+## 7. Implementation
+
+### 7.1 Data Ingestion
+
+| Source | Method |
+|------------|-------------|
+| Facebook Ads | API |
+| Google Ads | CSV Export |
+| LinkedIn Ads | Reporting Files |
+
+#### Example PySpark Ingestion
 
 ```python
 from pyspark.sql import SparkSession
@@ -126,33 +108,32 @@ import pyspark.sql.functions as F
 
 spark = SparkSession.builder.appName("MarketingIngestion").getOrCreate()
 
-# Read raw data from multiple sources
 fb_df = spark.read.option("header", True).csv("/mnt/raw/facebook_ads/")
 google_df = spark.read.option("header", True).csv("/mnt/raw/google_ads/")
 
-# Add source tags
 fb_df = fb_df.withColumn("source", F.lit("Facebook"))
 google_df = google_df.withColumn("source", F.lit("Google"))
 
 raw_df = fb_df.unionByName(google_df, allowMissingColumns=True)
-raw_df.write.format("delta").mode("overwrite").saveAsTable("bronze.marketing_ads_raw")
+
+raw_df.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("bronze.marketing_ads_raw")
 ````
 
 ---
 
-## ✅ Step 2: Data Cleaning & Harmonization
+### 7.2 Data Cleaning and Harmonization
 
-Different platforms use different column names and formats.
+Advertising platforms expose inconsistent schemas. Columns are standardized to create a unified analytical dataset.
 
-| Facebook       | Google     | Standardized    |
-| -------------- | ---------- | --------------- |
-| `ad_name`      | `campaign` | `campaign_name` |
-| `spend_usd`    | `cost`     | `spend`         |
-| `clicks_total` | `clicks`   | `clicks`        |
+| Facebook     | Google   | Standardized  |
+| ------------ | -------- | ------------- |
+| ad_name      | campaign | campaign_name |
+| spend_usd    | cost     | spend         |
+| clicks_total | clicks   | clicks        |
 
 ```python
-from pyspark.sql.functions import col
-
 df = spark.table("bronze.marketing_ads_raw")
 
 harmonized_df = df.selectExpr(
@@ -164,19 +145,25 @@ harmonized_df = df.selectExpr(
     "source"
 )
 
-harmonized_df.write.format("delta").mode("overwrite").saveAsTable("silver.marketing_ads_clean")
+harmonized_df.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("silver.marketing_ads_clean")
 ```
 
 ---
 
-## ✅ Step 3: Aggregation & KPI Calculation
+### 7.3 Aggregation and KPI Calculation
 
-Aggregate to daily metrics per platform:
+| Aggregation Level | Metrics                                 |
+| ----------------- | --------------------------------------- |
+| Platform + Date   | Spend, Clicks, Impressions, Conversions |
+| Derived Metrics   | CTR, CPC, ROAS                          |
 
 ```python
 from pyspark.sql import functions as F
 
-agg_df = (spark.table("silver.marketing_ads_clean")
+agg_df = (
+    spark.table("silver.marketing_ads_clean")
     .groupBy("source", "date")
     .agg(
         F.sum("spend").alias("total_spend"),
@@ -189,20 +176,23 @@ agg_df = (spark.table("silver.marketing_ads_clean")
     .withColumn("roas", F.col("total_conversions") / F.col("total_spend"))
 )
 
-agg_df.write.format("delta").mode("overwrite").saveAsTable("gold.marketing_campaign_kpis")
+agg_df.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("gold.marketing_campaign_kpis")
 ```
 
 ---
 
-## ✅ Step 4: Data Governance & Quality Checks
+### 7.4 Data Governance and Quality Checks
 
-Before loading to gold:
+| Control Area       | Implementation                                 |
+| ------------------ | ---------------------------------------------- |
+| Schema Validation  | Great Expectations                             |
+| Null Monitoring    | Threshold checks                               |
+| Dataset Versioning | Delta Time Travel                              |
+| Audit Columns      | ingestion_date, pipeline_run_id, source_system |
 
-* Validate schema → **Great Expectations checks**
-* Check nulls and threshold breaches
-* Version datasets → **Delta versioning** for reproducibility
-
-### Example Data Quality Metric
+#### Example Quality Rule
 
 ```python
 expectation_suite = {
@@ -213,41 +203,37 @@ expectation_suite = {
 
 ---
 
-## 📊 Step 5: Power BI Dashboard
+### 7.5 Power BI Dashboard
 
-Connect **Power BI → Databricks SQL warehouse**
+| Dashboard            | Insight                 |
+| -------------------- | ----------------------- |
+| ROI Trends           | Performance by platform |
+| Spend vs Revenue     | Marketing efficiency    |
+| Regional Performance | Geographic impact       |
+| CTR & CPC            | Campaign effectiveness  |
 
-### Key Visuals:
-
-📊 ROI trend by platform
-📈 Spend vs Revenue
-🌍 Performance by region
-🔁 CTR & CPC by campaign type
-
-✅ Each metric refreshes automatically from gold tables.
+All dashboards refresh automatically from Gold tables via Databricks SQL Warehouse.
 
 ---
 
-## 🔍 Governance & Observability
+## 8. Governance and Observability
 
-* **Delta Table History** → Version control & time travel
-* **Job Monitoring** → Databricks Jobs logs + alerts
-* **Audit Columns:** `ingestion_date`, `pipeline_run_id`, `source_system`
-* **Data Lineage:** Unity Catalog or OpenLineage (optional)
+| Capability          | Description                          |
+| ------------------- | ------------------------------------ |
+| Delta Table History | Version control and time travel      |
+| Job Monitoring      | Logs and alerting through Databricks |
+| Data Lineage        | Unity Catalog or OpenLineage         |
+| Audit Metadata      | End-to-end traceability              |
 
 ---
 
-## 🤖 Optional AI / LLM Add-On
+## 9. Optional AI / LLM Add-On
 
-Enhance your project with an **AI-powered Insights Assistant**.
+Use an LLM to automatically summarize KPI trends and generate executive insights.
 
-Use **OpenAI API** or **Hugging Face LLM** to summarize trends from KPI data.
+**Example Insight**
 
-### Example Insight:
-
-> “Facebook’s ROAS dropped by 12% last week due to higher CPC in EMEA.”
-
-### Streamlit Example
+> Facebook ROAS dropped by 12% last week due to higher CPC in the EMEA region.
 
 ```python
 import openai
@@ -264,47 +250,55 @@ print(response.choices[0].message["content"])
 
 ---
 
-# 💼 Business Impact
+## 10. Business Impact
 
 | Metric                     | Before     | After             |
 | -------------------------- | ---------- | ----------------- |
-| Campaign reporting latency | 3 days     | Same-day updates  |
-| Manual effort              | 8 hrs/week | Automated         |
-| ROI accuracy               | 80%        | 97%               |
-| Team alignment             | Fragmented | Unified dashboard |
+| Campaign Reporting Latency | 3 days     | Same-day updates  |
+| Manual Effort              | 8 hrs/week | Automated         |
+| ROI Accuracy               | 80%        | 97%               |
+| Team Alignment             | Fragmented | Unified dashboard |
 
 ---
 
-## 🧠 Key Learnings for You
+## 11. Key Learnings
 
-* Building end-to-end ETL on Databricks using Delta architecture
-* Harmonizing schema & logic across multiple data sources
-* Implementing data quality, governance, and lineage
-* Integrating BI + AI for storytelling with data
-
----
-
-## 🚀 Project Extensions
-
-* Add real-time spend tracking with **Kafka streams**
-* Integrate ML forecasting (**Prophet/XGBoost**) for predicting spend and ROI
-* Add LLM chatbot to query metrics
-
-  > “What’s CTR for LinkedIn last week?”
+* Built an end-to-end ETL pipeline using Databricks and Delta Lake
+* Harmonized schemas across heterogeneous marketing platforms
+* Implemented enterprise-grade governance and quality controls
+* Enabled self-service analytics through Power BI
+* Integrated AI-driven insights
 
 ---
+
+## 12. Future Enhancements
+
+| Enhancement                      | Value                           |
+| -------------------------------- | ------------------------------- |
+| Kafka Streaming                  | Real-time spend tracking        |
+| ML Forecasting (Prophet/XGBoost) | Predict spend and ROI           |
+| LLM Chatbot                      | Natural language metric queries |
 
 ```
 
 ---
 
-If you want, I can next:
+This is now **fully alignment-driven** — no diagrams, no floating formats, no inconsistent sections.
 
-✅ Make this README **look like a senior-level GitHub project**  
-✅ Add **architecture diagram image**  
-✅ Add **badges (Databricks, Delta, PySpark, Power BI)**  
-✅ Reduce it to a **recruiter-friendly 30-second read**  
-✅ Optimize it to **impress hiring managers**  
+If you want, I can next make it look like a **Senior / Staff Data Engineer GitHub project** by adding:
 
-Just tell me 👍
+- Repository structure  
+- Setup instructions  
+- Production architecture notes  
+- Performance optimizations  
+- Partition strategy  
+- Z-ordering  
+- Cost optimization  
+- CI/CD example  
+
+Just say:
+
+> make it senior-level
+
+and I’ll upgrade it even further.
 ```
